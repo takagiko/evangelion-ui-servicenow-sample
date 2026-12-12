@@ -7,22 +7,12 @@ import {EvaStatusPlate} from '../../../lux-hello/src/lux/pages/monitor/evangelio
 import './monitor.css';
 
 const COUNTDOWN_LABELS = {
-  defaultCaption: 'Time remaining',
-  caption: '表示ラベル',
-  hours: '時',
-  minutes: '分',
-  seconds: '秒',
-  start: '開始',
-  pause: '一時停止',
-  resume: '再開',
-  reset: 'リセット',
-  idle: '待機',
-  running: '稼働',
-  paused: '停止',
-  expired: '限界'
+  defaultCaption: 'SLA到達まで',
+  internal: '内部'
 };
 
-const describeTime = (hours, minutes, seconds) => `残り ${hours} 時間 ${minutes} 分 ${seconds} 秒`;
+const describeTime = (hours, minutes, seconds, centiseconds) =>
+  `残り ${hours} 時間 ${minutes} 分 ${seconds}.${String(centiseconds).padStart(2, '0')} 秒`;
 
 function Monitor() {
   const number = new Intl.NumberFormat();
@@ -57,7 +47,7 @@ function Monitor() {
           <section className="panel response" aria-labelledby="response-heading">
             <h2 id="response-heading">P1 Incident {HELPDESK_DEMO.incidentNumber} SLA Remaining</h2>
             <EvaResponseCountdown
-              initialSeconds={HELPDESK_DEMO.slaRemainingSeconds}
+              remainingCentiseconds={HELPDESK_DEMO.slaRemainingCentiseconds}
               labels={COUNTDOWN_LABELS}
               describeTime={describeTime}
             />

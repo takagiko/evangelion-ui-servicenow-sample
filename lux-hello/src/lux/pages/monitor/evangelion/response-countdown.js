@@ -1,15 +1,16 @@
-import {css, html} from 'lit';
+import {css, html, nothing} from 'lit';
 import {customElement} from 'lit/decorators.js';
 import {i18n} from '@servicenow/aiux/aiux-services';
 import {EvaReactReadout} from './react-readout.js';
-import {normalizeDuration, splitSeconds} from './countdown-time.js';
+import {normalizeDuration, splitCentiseconds} from './countdown-time.js';
 
 @customElement('x-example-luxhello-eva-response-countdown')
 export default class EvaResponseCountdown extends EvaReactReadout {
   static reactExport = 'EvaResponseCountdown';
 
   static properties = {
-    initialSeconds: {type: Number, attribute: 'initial-seconds'}
+    initialSeconds: {type: Number, attribute: 'initial-seconds'},
+    remainingCentiseconds: {type: Number, attribute: 'remaining-centiseconds'}
   };
 
   static styles = [EvaReactReadout.styles, css`
@@ -66,6 +67,41 @@ export default class EvaResponseCountdown extends EvaReactReadout {
     .eu-cd-state[data-phase='expired'] {
       background: var(--eu-accent);
       color: var(--eu-accent-ink);
+    }
+
+    .eu-cd-internal {
+      display: inline-flex;
+      max-inline-size: 100%;
+      border: 1px solid currentColor;
+      color: var(--cd-col);
+    }
+
+    .eu-cd-internal::after {
+      inline-size: 2.9rem;
+      content: '';
+      background: repeating-linear-gradient(135deg, currentColor 0 8px, transparent 8px 15px);
+    }
+
+    .eu-cd-internal-label {
+      display: grid;
+      gap: 0.18rem;
+      padding: 0.35rem 0.6rem;
+    }
+
+    .eu-cd-internal-title {
+      font: 900 1.25rem/1 system-ui, sans-serif;
+    }
+
+    .eu-cd-internal-subtitle {
+      font: 700 0.65rem/1 ui-monospace, monospace;
+      letter-spacing: 0.12em;
+    }
+
+    @media (forced-colors: active) {
+      .eu-cd-internal {
+        background: Canvas;
+        color: CanvasText;
+      }
     }
 
     .eu-cd-svg {
@@ -157,6 +193,22 @@ export default class EvaResponseCountdown extends EvaReactReadout {
   }
 
   get reactProps() {
+    if (this.remainingCentiseconds != null) {
+      return {
+        remainingCentiseconds: this.remainingCentiseconds,
+        labels: {
+          defaultCaption: i18n.getMessage('SLA到達まで'),
+          internal: i18n.getMessage('内部')
+        },
+        describeTime: (hours, minutes, seconds, centiseconds) =>
+          i18n.getMessage('残り {0} 時間 {1} 分 {2} 秒', [
+            hours,
+            minutes,
+            `${seconds}.${String(centiseconds).padStart(2, '0')}`
+          ])
+      };
+    }
+
     return {
       initialSeconds: normalizeDuration(this.initialSeconds),
       labels: {
@@ -180,15 +232,33 @@ export default class EvaResponseCountdown extends EvaReactReadout {
   }
 
   renderFallback() {
-    const {initialSeconds, labels, describeTime} = this.reactProps;
-    const {hours, minutes, seconds} = splitSeconds(initialSeconds);
-    const value = [hours, minutes, seconds].map(part => String(part).padStart(2, '0')).join(':');
+    const {initialSeconds, remainingCentiseconds, labels, describeTime} = this.reactProps;
+    const displayOnly = remainingCentiseconds != null;
+    const {hours, minutes, seconds, centiseconds} = splitCentiseconds(
+      remainingCentiseconds ?? initialSeconds * 100
+    );
+    const paddedMinutes = String(minutes).padStart(2, '0');
+    const paddedSeconds = String(seconds).padStart(2, '0');
+    const prefix = hours ? `${hours}:${paddedMinutes}` : String(minutes);
+    const value = displayOnly
+      ? `${prefix}:${paddedSeconds}:${String(centiseconds).padStart(2, '0')}`
+      : `${String(hours).padStart(2, '0')}:${paddedMinutes}:${paddedSeconds}`;
     return html`
       <div class="eu-countdown-chassis">
         <div class="eu-cd-beam-top" aria-hidden="true"></div>
         <div class="eu-cd-face">
-          <div class="eu-cd-caption">${labels.defaultCaption}</div>
-          <div class="eu-cd-fallback" role="timer" aria-label=${describeTime(hours, minutes, seconds)}>
+          <div class="eu-cd-head">
+            <span class="eu-cd-caption">${labels.defaultCaption}</span>
+            ${displayOnly ? html`
+              <span class="eu-cd-internal">
+                <span class="eu-cd-internal-label">
+                  <span class="eu-cd-internal-title">${labels.internal}</span>
+                  <span class="eu-cd-internal-subtitle" lang="en" aria-hidden="true" data-i18n-skip>INTERNAL</span>
+                </span>
+              </span>
+            ` : nothing}
+          </div>
+          <div class="eu-cd-fallback" role="timer" aria-label=${describeTime(hours, minutes, seconds, centiseconds)}>
             ${value}
           </div>
         </div>

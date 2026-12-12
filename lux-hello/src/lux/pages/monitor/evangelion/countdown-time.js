@@ -14,3 +14,14 @@ export function splitSeconds(totalSeconds) {
     seconds: totalSeconds % 60
   };
 }
+
+export function splitCentiseconds(totalCentiseconds) {
+  const max = MAX_DURATION * 100 + 99;
+  const bounded = Number.isFinite(totalCentiseconds)
+    ? Math.min(max, Math.max(0, Math.trunc(totalCentiseconds)))
+    : 0;
+  return {
+    ...splitSeconds(Math.floor(bounded / 100)),
+    centiseconds: bounded % 100
+  };
+}

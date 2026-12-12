@@ -6,12 +6,70 @@ import {
   useRef,
   useState
 } from './react-runtime.generated.js';
-import {TIME_LIMITS, splitSeconds} from './countdown-time.js';
+import {TIME_LIMITS, splitCentiseconds, splitSeconds} from './countdown-time.js';
 import {EvaCountdownDigits} from './seven-seg.js';
 
 const TICK_MS = 40;
 
-export function EvaResponseCountdown({initialSeconds, labels, describeTime}) {
+export function EvaResponseCountdown({initialSeconds, remainingCentiseconds, labels, describeTime}) {
+  if (remainingCentiseconds == null) {
+    return createElement(InteractiveCountdown, {initialSeconds, labels, describeTime});
+  }
+
+  return createElement(CountdownFrame, {
+    caption: labels.defaultCaption,
+    remainingCentiseconds,
+    describeTime,
+    indicator: createElement(
+      'span',
+      {className: 'eu-cd-internal'},
+      createElement(
+        'span',
+        {className: 'eu-cd-internal-label'},
+        createElement('span', {className: 'eu-cd-internal-title'}, labels.internal),
+        createElement('span', {className: 'eu-cd-internal-subtitle', 'aria-hidden': true}, 'INTERNAL')
+      )
+    )
+  });
+}
+
+function CountdownFrame({caption, indicator, remainingCentiseconds, describeTime, children}) {
+  const {hours, minutes, seconds, centiseconds} = splitCentiseconds(remainingCentiseconds);
+
+  return createElement(
+    'div',
+    {className: 'eu-countdown-chassis', 'data-power': 'internal'},
+    createElement('div', {className: 'eu-cd-beam-top', 'aria-hidden': true}),
+    createElement(
+      'div',
+      {className: 'eu-cd-face'},
+      createElement(
+        'div',
+        {className: 'eu-cd-head'},
+        createElement('span', {className: 'eu-cd-caption'}, caption),
+        indicator
+      ),
+      createElement(
+        'div',
+        {role: 'timer', 'aria-label': describeTime(hours, minutes, seconds, centiseconds)},
+        createElement(
+          'div',
+          {'aria-hidden': true},
+          createElement(EvaCountdownDigits, {
+            hours: hours ? String(hours) : undefined,
+            mins: String(minutes),
+            secs: String(seconds).padStart(2, '0'),
+            centis: String(centiseconds).padStart(2, '0'),
+            className: 'eu-cd-svg'
+          })
+        )
+      )
+    ),
+    children
+  );
+}
+
+function InteractiveCountdown({initialSeconds, labels, describeTime}) {
   const [caption, setCaption] = useState(labels.defaultCaption);
   const [duration, setDuration] = useState(() => {
     const {hours, minutes, seconds} = splitSeconds(initialSeconds);
@@ -29,7 +87,6 @@ export function EvaResponseCountdown({initialSeconds, labels, describeTime}) {
       Number(duration.minutes) * 60 +
       Number(duration.seconds)) * 1000;
   const remainingCentiseconds = Math.ceil((phase === 'idle' ? enteredMs : remainingMs) / 10);
-  const {hours, minutes, seconds} = splitSeconds(Math.floor(remainingCentiseconds / 100));
 
   useEffect(() => {
     if (!running) return;
@@ -73,38 +130,17 @@ export function EvaResponseCountdown({initialSeconds, labels, describeTime}) {
   }
 
   return createElement(
-    'div',
-    {className: 'eu-countdown-chassis', 'data-power': 'internal'},
-    createElement('div', {className: 'eu-cd-beam-top', 'aria-hidden': true}),
-    createElement(
-      'div',
-      {className: 'eu-cd-face'},
-      createElement(
-        'div',
-        {className: 'eu-cd-head'},
-        createElement('span', {className: 'eu-cd-caption'}, caption || labels.defaultCaption),
-        createElement(
-          'span',
-          {className: 'eu-cd-state', role: 'status', 'data-phase': phase},
-          labels[phase]
-        )
-      ),
-      createElement(
-        'div',
-        {role: 'timer', 'aria-label': describeTime(hours, minutes, seconds)},
-        createElement(
-          'div',
-          {'aria-hidden': true},
-          createElement(EvaCountdownDigits, {
-            hours: hours ? String(hours) : undefined,
-            mins: String(minutes),
-            secs: String(seconds).padStart(2, '0'),
-            centis: String(remainingCentiseconds % 100).padStart(2, '0'),
-            className: 'eu-cd-svg'
-          })
-        )
+    CountdownFrame,
+    {
+      caption: caption || labels.defaultCaption,
+      remainingCentiseconds,
+      describeTime,
+      indicator: createElement(
+        'span',
+        {className: 'eu-cd-state', role: 'status', 'data-phase': phase},
+        labels[phase]
       )
-    ),
+    },
     createElement(
       'div',
       {className: 'eu-cd-controls'},

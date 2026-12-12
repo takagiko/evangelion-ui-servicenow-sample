@@ -169,7 +169,7 @@ export default class MonitorPage extends AIUXElement {
                 ${i18n.getMessage('P1 Incident {0} SLA Remaining', [HELPDESK_DEMO.incidentNumber])}
               </h2>
               <x-example-luxhello-eva-response-countdown
-                initial-seconds=${HELPDESK_DEMO.slaRemainingSeconds}
+                remaining-centiseconds=${HELPDESK_DEMO.slaRemainingCentiseconds}
               ></x-example-luxhello-eva-response-countdown>
             </section>
             <section class="panel" aria-labelledby="services-heading">

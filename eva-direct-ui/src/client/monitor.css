@@ -132,17 +132,13 @@ h2 {
   }
 }
 
-/* Countdown, Input and Button */
+/* Countdown */
 .response {
   --cd-col: #ff2218;
   --cd-off: #240e10;
   --cd-beam: linear-gradient(90deg, #ff281e, #e81912);
-  --eu-accent: #ffad69;
-  --eu-accent-ink: #24130f;
   --eu-ink: #faede2;
   --eu-bg: #13090a;
-  --eu-surface: #231416;
-  --eu-border: #936366;
 }
 
 .eu-countdown-chassis {
@@ -156,8 +152,7 @@ h2 {
   background: var(--cd-beam);
 }
 
-.eu-cd-face,
-.eu-cd-controls {
+.eu-cd-face {
   padding: 0.85rem;
 }
 
@@ -175,17 +170,39 @@ h2 {
   font-weight: 700;
 }
 
-.eu-cd-state {
+.eu-cd-internal {
+  display: inline-flex;
+  max-inline-size: 100%;
   border: 1px solid currentColor;
-  padding: 0.15rem 0.4rem;
-  color: var(--eu-accent);
-  font: 700 0.75rem/1.3 ui-monospace, monospace;
-  text-transform: uppercase;
+  color: var(--cd-col);
 }
 
-.eu-cd-state[data-phase='expired'] {
-  background: var(--eu-accent);
-  color: var(--eu-accent-ink);
+.eu-cd-internal::after {
+  inline-size: 2.9rem;
+  content: '';
+  background: repeating-linear-gradient(135deg, currentColor 0 8px, transparent 8px 15px);
+}
+
+.eu-cd-internal-label {
+  display: grid;
+  gap: 0.18rem;
+  padding: 0.35rem 0.6rem;
+}
+
+.eu-cd-internal-title {
+  font: 900 1.25rem/1 system-ui, sans-serif;
+}
+
+.eu-cd-internal-subtitle {
+  font: 700 0.65rem/1 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+}
+
+@media (forced-colors: active) {
+  .eu-cd-internal {
+    background: Canvas;
+    color: CanvasText;
+  }
 }
 
 .eu-cd-svg {
@@ -197,73 +214,6 @@ h2 {
 
 .eu-7seg-on { fill: var(--cd-col); }
 .eu-7seg-off { fill: var(--cd-off); }
-
-.eu-cd-controls {
-  display: grid;
-  gap: 0.75rem;
-  border-block-start: 1px solid var(--eu-border);
-}
-
-.eu-cd-fields,
-.eu-cd-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.eu-cd-label {
-  display: grid;
-  flex: 1 1 4.25rem;
-  gap: 0.2rem;
-  min-inline-size: 0;
-  font-size: 0.8rem;
-}
-
-.eu-cd-caption-field {
-  flex: 3 1 10rem;
-}
-
-.eu-input,
-.eu-btn {
-  box-sizing: border-box;
-  min-block-size: 2.35rem;
-  border: 1px solid var(--eu-border);
-  background: var(--eu-surface);
-  color: var(--eu-ink);
-  font: 600 0.875rem/1.2 ui-monospace, monospace;
-}
-
-.eu-input {
-  inline-size: 100%;
-  padding: 0.4rem 0.5rem;
-}
-
-.eu-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.4rem 0.85rem;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.eu-btn[data-variant='primary'] {
-  border-color: var(--eu-accent);
-  background: var(--eu-accent);
-  color: var(--eu-accent-ink);
-}
-
-.eu-input:disabled,
-.eu-btn:disabled {
-  opacity: 0.58;
-  cursor: default;
-}
-
-.eu-input:focus-visible,
-.eu-btn:focus-visible {
-  outline: 2px solid var(--eu-accent);
-  outline-offset: 2px;
-}
 
 /* Stat Tile */
 .eu-sync-ro {
