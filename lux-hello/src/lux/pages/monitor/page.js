@@ -153,8 +153,8 @@ export default class MonitorPage extends AIUXElement {
             ></x-example-luxhello-eva-stat-tile>
             <x-example-luxhello-eva-stat-tile
               class="metric"
-              .label=${i18n.getMessage('Open Catalog Items')}
-              .value=${number.format(HELPDESK_DEMO.openCatalogItems)}
+              .label=${i18n.getMessage('Open Requests')}
+              .value=${number.format(HELPDESK_DEMO.openRequests)}
             ></x-example-luxhello-eva-stat-tile>
             <x-example-luxhello-eva-stat-tile
               class="metric"

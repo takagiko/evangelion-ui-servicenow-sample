@@ -43,8 +43,8 @@ function Monitor() {
           />
           <EvaStatTile
             className="metric"
-            label="Open Catalog Items"
-            value={number.format(HELPDESK_DEMO.openCatalogItems)}
+            label="Open Requests"
+            value={number.format(HELPDESK_DEMO.openRequests)}
           />
           <EvaStatTile
             className="metric"
