@@ -1,0 +1,50 @@
+{
+  "name": "lux-hello",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Evangelion UI monitoring dashboard for ServiceNow Lux",
+  "scripts": {
+    "build": "node scripts/bundle-evangelion.mjs && now-sdk build",
+    "doctor": "aiux doctor",
+    "dev": "node scripts/bundle-evangelion.mjs && now-sdk run dev",
+    "deploy": "node scripts/bundle-evangelion.mjs && now-sdk install",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@servicenow/aiux": "23.12.0",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/react": "0.1.0-beta.24",
+    "lit": "^3.2.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@babel/eslint-parser": "^7.28.0",
+    "@babel/plugin-proposal-decorators": "^7.29.0",
+    "@eslint/js": "^9.39.0",
+    "@servicenow/eslint-plugin-aiux-a11y": "latest",
+    "@servicenow/eslint-plugin-aiux-app": "latest",
+    "@servicenow/eslint-plugin-aiux-i18n": "latest",
+    "@servicenow/eslint-plugin-aiux-ssr": "latest",
+    "@servicenow/eslint-plugin-aiux-style": "latest",
+    "@servicenow/sdk": "4.14.2",
+    "esbuild": "0.28.1",
+    "eslint": "^9.0.0",
+    "globals": "^16.0.0"
+  },
+  "engines": {
+    "node": ">=24.14.1"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@parcel/watcher",
+      "@servicenow/aiux-components-condition-builder",
+      "@servicenow/aiux-document-viewer",
+      "@swc/core",
+      "core-js",
+      "isolated-vm",
+      "libxmljs2",
+      "sn-http-request"
+    ]
+  }
+}

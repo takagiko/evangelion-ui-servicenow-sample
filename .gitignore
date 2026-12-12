@@ -1,0 +1,13 @@
+node_modules/
+.now/
+.env
+.env.*
+.npm-cache/
+.aiux-runtime/
+dist/
+dist-metadata/
+target/
+*.tsbuildinfo
+*.log
+**/src/fluent/generated/
+**/react-runtime.generated.js

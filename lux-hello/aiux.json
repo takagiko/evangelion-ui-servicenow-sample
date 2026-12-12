@@ -1,0 +1,8 @@
+{
+  "name": "Evangelion UI Monitor (Lux)",
+  "projectId": "x_example_luxhello_lux_hello",
+  "basename": "lux-hello",
+  "srcDir": "src/lux",
+  "landing": "/monitor",
+  "createAnalyticsApp": false
+}
