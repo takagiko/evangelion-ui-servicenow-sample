@@ -1,13 +1,13 @@
 # Evangelion UI で比べる ServiceNow の Lux と Direct UI Page
 
-同じ React 部品とダミーデータを使った監視ダッシュボードを、ServiceNow の2つの構成で動かすサンプルです。Stat Tile、Status Plate、Countdown を使い、`Normal` と `Degraded` を切り替えられます。Countdown は開始・一時停止・再開・リセットに対応し、残り時間を 0.01 秒の桁まで表示します。
+同じ React 部品とダミーデータを使ったヘルプデスク用ダッシュボードを、ServiceNow の2つの構成で動かすサンプルです。Stat Tile でチケット件数を、Status Plate で5つのシステムの稼働状況を表示します。P1 インシデントの SLA 残り時間を示す Countdown は開始・一時停止・再開・リセットに対応し、0.01 秒の桁まで表示します。
 
 | サンプル | 動作環境 | React のマウント先 | スタイルの適用先 |
 | --- | --- | --- | --- |
-| [Lux](lux-hello/src/lux/pages/monitor/page.js) | ローカル Lux 開発サーバー | 7つの Web Component の内部 | 各 Shadow Root |
+| [Lux](lux-hello/src/lux/pages/monitor/page.js) | ローカル Lux 開発サーバー | 9つの Web Component の内部 | 各 Shadow Root |
 | [Direct UI Page](eva-direct-ui/src/fluent/monitor.now.ts) | ServiceNow インスタンスの `.do` ページ | 画面全体で1つの React Root | ページ全体 |
 
-両版は [シナリオ定義](lux-hello/src/lux/pages/monitor/scenarios.js) と [React 部品](lux-hello/src/lux/pages/monitor/evangelion/) を共有しています。監視値は試験用の固定データです。
+両版は [固定のダミーデータ](lux-hello/src/lux/pages/monitor/demo-data.js) と [React 部品](lux-hello/src/lux/pages/monitor/evangelion/) を共有しています。
 
 ## 準備
 

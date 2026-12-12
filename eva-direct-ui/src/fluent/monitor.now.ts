@@ -5,7 +5,7 @@ import monitorHtml from '../client/index.html';
 UiPage({
   $id: Now.ID['evangelion-monitor'],
   endpoint: 'x_example_eva_ui_monitor.do',
-  description: 'Evangelion UI monitoring dashboard with simulated telemetry',
+  description: 'Evangelion UI help desk dashboard with simulated data',
   category: 'general',
   direct: true,
   html: monitorHtml

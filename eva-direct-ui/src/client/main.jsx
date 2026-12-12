@@ -1,6 +1,6 @@
-import React, {useState} from 'react';
+import React from 'react';
 import {createRoot} from 'react-dom/client';
-import {DEMO_SCENARIOS} from '../../../lux-hello/src/lux/pages/monitor/scenarios.js';
+import {HELPDESK_DEMO, SERVICE_STATUS_TONES} from '../../../lux-hello/src/lux/pages/monitor/demo-data.js';
 import {EvaResponseCountdown} from '../../../lux-hello/src/lux/pages/monitor/evangelion/response-countdown.react.js';
 import {EvaStatTile} from '../../../lux-hello/src/lux/pages/monitor/evangelion/stat-tile.react.js';
 import {EvaStatusPlate} from '../../../lux-hello/src/lux/pages/monitor/evangelion/status-plate.react.js';
@@ -25,73 +25,52 @@ const COUNTDOWN_LABELS = {
 const describeTime = (hours, minutes, seconds) => `残り ${hours} 時間 ${minutes} 分 ${seconds} 秒`;
 
 function Monitor() {
-  const [scenarioName, setScenarioName] = useState('normal');
-  const impaired = scenarioName === 'degraded';
-  const scenario = DEMO_SCENARIOS[scenarioName];
-  const tone = impaired ? 'warn' : 'default';
   const number = new Intl.NumberFormat();
 
   return (
     <main className="eva-root monitor">
       <div className="board">
         <header className="header">
-          <div>
-            <p className="data-source">Simulated telemetry</p>
-            <h1>Operations monitor</h1>
-          </div>
-          <div className="scenario" role="group" aria-label="Simulation scenario">
-            <button type="button" aria-pressed={!impaired} onClick={() => setScenarioName('normal')}>
-              Normal
-            </button>
-            <button type="button" aria-pressed={impaired} onClick={() => setScenarioName('degraded')}>
-              Degraded
-            </button>
-          </div>
+          <p className="data-source">Simulated data</p>
+          <h1>Help Desk Dashboard</h1>
         </header>
-        <p className="sr-only" role="status">
-          {impaired ? 'Degraded telemetry loaded' : 'Normal telemetry loaded'}
-        </p>
 
         <section className="metrics" aria-label="Key metrics">
           <EvaStatTile
             className="metric"
-            label="Active incidents"
-            value={number.format(scenario.activeIncidents)}
-            caption="Target: 5 or fewer"
-            tone={tone}
+            label="Open Incidents"
+            value={number.format(HELPDESK_DEMO.openIncidents)}
           />
           <EvaStatTile
             className="metric"
-            label="API latency"
-            value={number.format(scenario.apiLatency)}
-            unit="ms"
-            caption="p95 over 5 minutes"
-            tone={impaired ? 'alert' : 'ok'}
+            label="Open Catalog Items"
+            value={number.format(HELPDESK_DEMO.openCatalogItems)}
           />
           <EvaStatTile
             className="metric"
-            label="Queued jobs"
-            value={number.format(scenario.queuedJobs)}
-            caption="Awaiting a worker"
-            tone={tone}
+            label="Today's Incidents"
+            value={number.format(HELPDESK_DEMO.incidentsToday)}
           />
         </section>
 
         <div className="detail">
           <section className="panel response" aria-labelledby="response-heading">
-            <h2 id="response-heading">Response window</h2>
+            <h2 id="response-heading">P1 Incident {HELPDESK_DEMO.incidentNumber} SLA Remaining</h2>
             <EvaResponseCountdown
-              initialSeconds={300}
+              initialSeconds={HELPDESK_DEMO.slaRemainingSeconds}
               labels={COUNTDOWN_LABELS}
               describeTime={describeTime}
             />
           </section>
           <section className="panel" aria-labelledby="services-heading">
-            <h2 id="services-heading">Service status</h2>
+            <h2 id="services-heading">Service Status</h2>
             <ul className="service-list">
-              <li><span>API gateway</span><EvaStatusPlate tone={scenario.gatewayTone} live={false} /></li>
-              <li><span>Work queue</span><EvaStatusPlate tone={scenario.queueTone} live={false} /></li>
-              <li><span>Data store</span><EvaStatusPlate tone="ok" live={false} /></li>
+              {HELPDESK_DEMO.services.map(({name, status}) => (
+                <li key={name}>
+                  <span>{name}</span>
+                  <EvaStatusPlate tone={SERVICE_STATUS_TONES[status]} label={status} live={false} />
+                </li>
+              ))}
             </ul>
           </section>
         </div>

@@ -15,21 +15,6 @@ main.monitor {
   min-block-size: 100dvh;
 }
 
-.scenario button {
-  font: inherit;
-  background: transparent;
-}
-
-.sr-only {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 /* Monitor layout */
 .monitor {
   display: block;
@@ -37,13 +22,10 @@ main.monitor {
   --monitor-bg: #101713;
   --monitor-glow: #24352b;
   --monitor-panel: #19231d;
-  --monitor-dark: #141d17;
   --monitor-line: #3a4d40;
   --monitor-ink: #f1f7ef;
   --monitor-muted: #bfd0c3;
   --monitor-accent: #f6aa6b;
-  --monitor-focus: #b8f1cb;
-  --monitor-selected: #36563e;
   --eva-ink: var(--monitor-ink);
   --eva-muted: var(--monitor-muted);
   --eva-accent: var(--monitor-accent);
@@ -65,11 +47,6 @@ main.monitor {
 }
 
 .header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1rem;
   padding-block-end: 1rem;
   border-block-end: 1px solid var(--monitor-line);
 }
@@ -88,38 +65,6 @@ h1 {
   font-weight: 680;
   line-height: 1.08;
   letter-spacing: -0.035em;
-}
-
-.scenario {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  border: 1px solid var(--monitor-line);
-  border-radius: 0.45rem;
-  background: var(--monitor-dark);
-}
-
-.scenario button {
-  min-block-size: 2.45rem;
-  padding: 0.35rem 0.7rem;
-  border: 1px solid transparent;
-  border-radius: 0.25rem;
-  color: var(--monitor-muted);
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.scenario button:hover,
-.scenario button[aria-pressed="true"] {
-  border-color: var(--monitor-line);
-  background: var(--monitor-selected);
-  color: var(--monitor-ink);
-}
-
-.scenario button:focus-visible {
-  outline: 2px solid var(--monitor-focus);
-  outline-offset: 2px;
 }
 
 .metrics {
