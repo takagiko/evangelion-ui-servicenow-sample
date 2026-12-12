@@ -1,7 +1,7 @@
 export const HELPDESK_DEMO = {
   openIncidents: 12,
   openRequests: 8,
-  incidentsToday: 5,
+  incidentsToday: 25,
   incidentNumber: 'INC0010023',
   slaRemainingSeconds: 300,
   services: [
