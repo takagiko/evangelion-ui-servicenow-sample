@@ -3,7 +3,7 @@ export const HELPDESK_DEMO = {
   openRequests: 8,
   incidentsToday: 25,
   incidentNumber: 'INC0010023',
-  slaRemainingCentiseconds: (3600 + 42 * 60 + 38) * 100 + 61,
+  slaRemainingCentiseconds: (42 * 60 + 38) * 100 + 61,
   services: [
     {name: 'SAP S/4HANA', status: 'Normal'},
     {name: 'M365', status: 'Alert'},

@@ -11,8 +11,11 @@ const COUNTDOWN_LABELS = {
   internal: '内部'
 };
 
-const describeTime = (hours, minutes, seconds, centiseconds) =>
-  `残り ${hours} 時間 ${minutes} 分 ${seconds}.${String(centiseconds).padStart(2, '0')} 秒`;
+const describeTime = (hours, minutes, seconds, centiseconds) => {
+  const hourText = hours ? `${hours} 時間 ` : '';
+  const secondsText = `${seconds}.${String(centiseconds).padStart(2, '0')}`;
+  return `残り ${hourText}${minutes} 分 ${secondsText} 秒`;
+};
 
 function Monitor() {
   const number = new Intl.NumberFormat();

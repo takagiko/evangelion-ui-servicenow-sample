@@ -200,12 +200,12 @@ export default class EvaResponseCountdown extends EvaReactReadout {
           defaultCaption: i18n.getMessage('SLA到達まで'),
           internal: i18n.getMessage('内部')
         },
-        describeTime: (hours, minutes, seconds, centiseconds) =>
-          i18n.getMessage('残り {0} 時間 {1} 分 {2} 秒', [
-            hours,
-            minutes,
-            `${seconds}.${String(centiseconds).padStart(2, '0')}`
-          ])
+        describeTime: (hours, minutes, seconds, centiseconds) => {
+          const secondsText = `${seconds}.${String(centiseconds).padStart(2, '0')}`;
+          return hours
+            ? i18n.getMessage('残り {0} 時間 {1} 分 {2} 秒', [hours, minutes, secondsText])
+            : i18n.getMessage('残り {0} 分 {1} 秒', [minutes, secondsText]);
+        }
       };
     }
 
